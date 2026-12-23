@@ -29,3 +29,10 @@ npm run preview  # serve the build
 - **Mobile (< 768px):** pins are replaced by stacked layouts, a native scroll-snap carousel and CSS `position: sticky`.
 - **`prefers-reduced-motion`:** no pinning or scrubbing; content fades in and final states are shown.
 - Placeholder photography comes from [picsum.photos](https://picsum.photos); swap the seeds in `src/data/content.ts` for your own images.
+
+## Deployment
+
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes it to **GitHub Pages**.
+The workflow passes the repository sub-path to Vite (`--base=/<repo-name>/`), so no config change is needed locally.
+
+One-time setup: in the repository go to **Settings → Pages → Build and deployment → Source** and choose **GitHub Actions**.
