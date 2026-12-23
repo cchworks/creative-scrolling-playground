@@ -1,0 +1,224 @@
+/* 04 — Horizontal Gallery */
+
+.s-hz {
+  position: relative;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.hz-pin {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.hz-track {
+  display: flex;
+  align-items: center;
+  gap: clamp(40px, 6vw, 120px);
+  height: 100%;
+  width: max-content;
+  padding: var(--header-h) var(--gutter) 48px;
+  will-change: transform;
+}
+
+.hz-intro {
+  position: relative;
+  flex: 0 0 auto;
+  width: min(80vw, 760px);
+  display: grid;
+  gap: 28px;
+}
+
+.hz-intro__word {
+  position: absolute;
+  left: -2%;
+  top: 50%;
+  transform: translateY(-62%);
+  font-size: clamp(140px, 24vw, 420px);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(12, 12, 12, 0.18);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.hz-intro__title {
+  position: relative;
+  margin: 0;
+  font-size: clamp(48px, 7vw, 120px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.hz-intro__title .serif {
+  color: var(--signal);
+}
+
+.hz-intro__lede {
+  position: relative;
+  max-width: 40ch;
+  margin: 0;
+  font-size: clamp(15px, 1.2vw, 18px);
+}
+
+.hz-slide {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+/* irregular rhythm: three sizes / vertical offsets */
+.hz-slide--0 {
+  width: clamp(260px, 26vw, 460px);
+  align-self: end;
+}
+.hz-slide--1 {
+  width: clamp(320px, 38vw, 640px);
+  align-self: start;
+  margin-top: 4vh;
+}
+.hz-slide--2 {
+  width: clamp(220px, 20vw, 360px);
+  align-self: center;
+}
+
+.hz-slide .picture {
+  max-height: 62vh;
+}
+
+.hz-slide__mask {
+  display: block;
+  overflow: hidden;
+}
+
+.hz-slide__num {
+  display: block;
+  font-family: var(--f-serif);
+  font-style: italic;
+  font-size: clamp(40px, 4.4vw, 76px);
+  line-height: 0.95;
+}
+
+.hz-slide figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  border-top: 1px solid var(--ink);
+  padding-top: 10px;
+}
+
+.hz-slide__title {
+  display: block;
+  font-size: clamp(17px, 1.5vw, 24px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.hz-slide__meta {
+  display: block;
+  opacity: 0.6;
+}
+
+.hz-outro {
+  flex: 0 0 auto;
+  width: 30vw;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.hz-outro__arrow {
+  font-size: clamp(80px, 10vw, 180px);
+  line-height: 1;
+  color: var(--signal);
+}
+
+.hz-progress {
+  position: absolute;
+  left: var(--gutter);
+  right: var(--gutter);
+  bottom: 24px;
+  height: 1px;
+  background: var(--line);
+}
+
+.hz-progress__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* mobile & reduced motion: native horizontal scroll, contained inside the row */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .hz-pin {
+    height: auto;
+    overflow: visible;
+  }
+
+  .hz-track {
+    width: auto;
+    height: auto;
+    align-items: stretch;
+    gap: 16px;
+    padding: 32px var(--gutter) 56px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .hz-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hz-intro {
+    width: 82vw;
+    scroll-snap-align: start;
+  }
+
+  .hz-intro__word {
+    display: none;
+  }
+
+  .hz-slide,
+  .hz-slide--0,
+  .hz-slide--1,
+  .hz-slide--2 {
+    width: 74vw;
+    align-self: auto;
+    margin-top: 0;
+    scroll-snap-align: start;
+  }
+
+  .hz-outro {
+    width: 40vw;
+    align-content: center;
+  }
+
+  .hz-progress {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .hz-slide,
+  .hz-slide--0,
+  .hz-slide--1,
+  .hz-slide--2 {
+    width: 34vw;
+  }
+
+  .hz-intro {
+    width: 44vw;
+  }
+}

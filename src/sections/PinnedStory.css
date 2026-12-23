@@ -1,0 +1,155 @@
+/* 03 — Pinned Storytelling */
+
+.s-story {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.s-story .section-head {
+  color: inherit;
+  border-top-color: currentColor;
+}
+
+.story-stage {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.story-chapter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: var(--gutter);
+  align-items: center;
+  padding: var(--header-h) var(--gutter) var(--gutter) calc(var(--gutter) + 72px);
+  pointer-events: none;
+}
+
+.story-chapter__text {
+  display: grid;
+  gap: 24px;
+  align-self: center;
+}
+
+.story-chapter__title {
+  margin: 0;
+  font-size: clamp(48px, 7.2vw, 132px);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+
+.story-chapter__title .split-line__inner {
+  display: block;
+}
+
+.story-chapter__body {
+  max-width: 38ch;
+  margin: 0;
+  font-size: clamp(16px, 1.35vw, 21px);
+  line-height: 1.4;
+}
+
+.story-chapter__media {
+  justify-self: end;
+  width: min(100%, 62vh);
+  clip-path: inset(0% 0% 0% 0%);
+}
+
+.story-chapter__media img {
+  will-change: transform;
+}
+
+.story-counter {
+  position: absolute;
+  left: var(--gutter);
+  top: calc(var(--header-h) + 16px);
+  z-index: 10;
+  display: flex;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.story-counter__window {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  line-height: 1.2;
+}
+
+.story-counter__track {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-rail {
+  position: absolute;
+  left: calc(var(--gutter) + 8px);
+  top: calc(var(--header-h) + 56px);
+  bottom: var(--gutter);
+  z-index: 10;
+  width: 1px;
+  background: currentColor;
+  opacity: 0.25;
+}
+
+.story-rail__fill {
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform-origin: 50% 0;
+  transform: scaleY(0);
+}
+
+/* tablet: narrower image, tighter type */
+@media (max-width: 1023px) {
+  .story-chapter {
+    grid-template-columns: 1fr 0.8fr;
+    padding-left: calc(var(--gutter) + 40px);
+  }
+}
+
+/* mobile & reduced motion: no pin — chapters become a vertical sequence */
+@media (max-width: 767px), (prefers-reduced-motion: reduce) {
+  .s-story {
+    transition: none;
+  }
+
+  .story-stage {
+    height: auto;
+    overflow: visible;
+    padding: 24px var(--gutter) 64px;
+  }
+
+  .story-counter,
+  .story-rail {
+    display: none;
+  }
+
+  .story-chapter {
+    position: relative;
+    inset: auto;
+    grid-template-columns: 1fr;
+    padding: 56px 0;
+    pointer-events: auto;
+  }
+
+  .story-chapter + .story-chapter {
+    border-top: 1px solid currentColor;
+  }
+
+  .story-chapter__media {
+    justify-self: stretch;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (min-width: 768px) {
+  .story-chapter {
+    grid-template-columns: 1.15fr 1fr;
+  }
+}

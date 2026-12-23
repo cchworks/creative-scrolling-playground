@@ -1,0 +1,188 @@
+/* 06 — Typography Transformation */
+
+.s-tt {
+  position: relative;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tt-scroller {
+  position: relative;
+  height: 420vh;
+}
+
+.tt-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.tt-meter {
+  position: absolute;
+  right: var(--gutter);
+  top: calc(var(--header-h) + 8px);
+  z-index: 2;
+  opacity: 0.7;
+}
+
+.tt-layout {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  align-content: start;
+  padding: calc(var(--header-h) + 36px) var(--gutter) var(--gutter);
+}
+
+.tt-row {
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: -0.045em;
+  line-height: 0.82;
+}
+
+.tt-word {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+/* the split-line mask would crop the scaled word: let it breathe here */
+.tt-word .split-line {
+  overflow: visible;
+}
+
+.tt-row--top {
+  font-size: clamp(72px, 16vw, 300px);
+}
+
+.tt-mid {
+  justify-self: end;
+  margin: 0.1em 0 0;
+  font-size: clamp(40px, 7vw, 132px);
+  line-height: 1;
+}
+
+.tt-mid .split-line {
+  overflow: hidden;
+}
+
+.tt-row--bottom {
+  position: relative;
+  font-size: clamp(54px, 12.4vw, 236px);
+}
+
+.tt-dot {
+  display: inline-block;
+  width: 0.36em;
+  aspect-ratio: 1;
+  margin-left: 0.08em;
+  border-radius: 50%;
+  background: var(--ultra);
+  vertical-align: 0.05em;
+}
+
+.tt-foot {
+  align-self: end;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr auto;
+  align-items: end;
+  gap: var(--gutter);
+  padding-top: 20px;
+  border-top: 1px solid currentColor;
+}
+
+.tt-foot__cta {
+  margin: 0;
+  font-size: clamp(24px, 3vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.tt-foot__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  columns: 2;
+  column-gap: 24px;
+  line-height: 1.8;
+}
+
+.tt-foot__top {
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 10px 16px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.tt-foot__top:hover,
+.tt-foot__top:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+@media (max-width: 1023px) {
+  .tt-foot {
+    grid-template-columns: 1fr auto;
+  }
+
+  .tt-foot__list {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .tt-scroller {
+    height: 320vh;
+  }
+
+  .tt-layout {
+    padding-top: calc(var(--header-h) + 24px);
+  }
+
+  .tt-row--top {
+    font-size: 25vw;
+  }
+
+  .tt-mid {
+    font-size: 12vw;
+  }
+
+  .tt-row--bottom {
+    font-size: 15.5vw;
+  }
+
+  .tt-foot {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tt-foot__top {
+    justify-self: start;
+  }
+}
+
+/* reduced motion: show the final composition, no scroll-linked transformation */
+@media (prefers-reduced-motion: reduce) {
+  .tt-scroller {
+    height: auto;
+  }
+
+  .tt-stage {
+    position: relative;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .tt-motion {
+    color: var(--signal);
+  }
+}
